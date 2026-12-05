@@ -12,7 +12,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 ZEVIC_HOME="${ZEVIC_HOME:-$here/../zevic}"
 cache="${WIN_CACHE:-$HOME/.cache/zevic-sdl2-windows}"
-zevic="$ZEVIC_HOME/build/zevic"
+zevic="$ZEVIC_HOME/build/zevicc"
 
 SDL=2.30.0 IMG=2.8.2 MIX=2.8.0 TTF=2.22.0
 base=x86_64-w64-mingw32

@@ -21,7 +21,7 @@ permissions:
 
 env:
   # the zevic that builds and tests the package
-  ZEVIC_REF: v0.5.0
+  ZEVIC_REF: v0.9.0
   SDL_VIDEODRIVER: dummy
   SDL_AUDIODRIVER: dummy
 
@@ -36,7 +36,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     env:
       ZEVIC_HOME: ${{ github.workspace }}/zevic
-      ZEVIC: ${{ github.workspace }}/zevic/build/zevic
+      ZEVIC: ${{ github.workspace }}/zevic/build/zevicc
     steps:
       - uses: actions/checkout@v7
 
@@ -88,7 +88,7 @@ jobs:
         shell: bash
     env:
       ZEVIC_HOME: ${{ github.workspace }}\zevic
-      ZEVIC: ${{ github.workspace }}\zevic\build\zevic.exe
+      ZEVIC: ${{ github.workspace }}\zevic\build\zevicc.exe
     steps:
       - uses: actions/checkout@v7
 
@@ -113,10 +113,10 @@ jobs:
           export ZEVIC_HOME="$PWD"
           mkdir -p build
           sh tools/bootstrap-build.sh build/zevic-seed.exe
-          build/zevic-seed.exe $(ls tools/zevic1/src/*.zev | sort) -o build/zevic.exe
-          build/zevic.exe --version
-          build/zevic.exe tools/zevpm/src/*.zev -o build/zevpm.exe
-          build/zevic.exe tools/zevfmt/src/*.zev -o build/zevfmt.exe
+          build/zevic-seed.exe $(ls tools/zevicc/src/*.zev | sort) -o build/zevicc.exe
+          build/zevicc.exe --version
+          build/zevicc.exe tools/zevpm/src/*.zev -o build/zevpm.exe
+          build/zevicc.exe tools/zevfmt/src/*.zev -o build/zevfmt.exe
           build/zevpm.exe --version
 
       # clang finds the Visual Studio and Windows SDK folders by itself, but only while the LIB variable is not set;
